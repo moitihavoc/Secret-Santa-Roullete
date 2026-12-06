@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import MemeStrip from "@/components/MemeStrip";
 import Wheel from "@/components/Wheel";
 import { postJson } from "@/lib/api";
@@ -19,6 +19,7 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   // Index of a row the user just added: that input mounts with autoFocus so they can type right away.
   const [focusIdx, setFocusIdx] = useState<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const created = parseCreated(useStored(CREATED_KEY));
   // Wheel shows live names; empty rows show a placeholder so slices stay stable.
@@ -27,6 +28,17 @@ export default function Home() {
   function addFriend() {
     setFocusIdx(names.length);
     setNames((ns) => [...ns, ""]);
+  }
+
+  // Enter in a name field = "+ Add a friend". If the last row is still empty, just jump to it
+  // instead of piling up blank rows.
+  function onNameKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    // Ignore Enter while an IME (e.g. Vietnamese Telex/VNI) is still composing a character.
+    if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    const last = names.length - 1;
+    if (!names[last].trim()) return listRef.current?.querySelectorAll("input")[last]?.focus();
+    if (names.length < MAX) addFriend();
   }
 
   const setName = (i: number, v: string) => setNames((ns) => ns.map((n, j) => (j === i ? v : n)));
@@ -63,7 +75,7 @@ export default function Home() {
 
         <section className="card p-5 sm:p-6">
           <h2 className="font-display text-3xl font-bold text-[#c1121f]">Who&apos;s playing?</h2>
-          <p className="mb-3 text-sm text-[#7a4a2a]">Click a name to change it. The wheel updates as you type.</p>
+          <p className="mb-3 text-sm text-[#7a4a2a]">Click a name to change it, press Enter for a new one. The wheel updates as you type.</p>
 
           <input
             className="input mb-3"
@@ -73,7 +85,7 @@ export default function Home() {
             onChange={(e) => setTitle(e.target.value)}
           />
 
-          <ul className="space-y-2">
+          <ul className="space-y-2" ref={listRef}>
             {names.map((n, i) => (
               <li key={i} className="flex gap-2">
                 <input
@@ -84,6 +96,8 @@ export default function Home() {
                   value={n}
                   placeholder="Friend's name"
                   onChange={(e) => setName(i, e.target.value)}
+                  onKeyDown={onNameKeyDown}
+                  enterKeyHint="next"
                 />
                 <button
                   className="btn-ghost shrink-0"
