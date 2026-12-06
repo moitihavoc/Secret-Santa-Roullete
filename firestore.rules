@@ -1,21 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only the organizer (anonymous uid that created the event) can read/write it.
-    match /events/{eventId} {
-      allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;
-      allow read, update, delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
-
-      match /participants/{pid} {
-        allow read, write: if request.auth != null
-          && get(/databases/$(database)/documents/events/$(eventId)).data.ownerUid == request.auth.uid;
-      }
-
-      // Pairings are blind: no client (not even the organizer) can read them.
-      // Participants fetch only their own match through /api/reveal (Admin SDK).
-      match /matches/{pid} {
-        allow read, write: if false;
-      }
+    // The browser never talks to Firestore directly. All reads/writes go through the
+    // Next.js API routes (Admin SDK bypasses these rules), so the hidden pairings stay private.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

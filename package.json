@@ -7,11 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "emulators": "firebase emulators:start --only auth,firestore --project demo-secret-santa",
-    "dev:emulated": "NEXT_PUBLIC_USE_EMULATORS=true FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-secret-santa NEXT_PUBLIC_FIREBASE_API_KEY=demo NEXT_PUBLIC_FIREBASE_APP_ID=demo next dev"
+    "emulators": "firebase emulators:start --only firestore --project demo-secret-santa",
+    "dev:emulated": "FIREBASE_PROJECT_ID=demo-secret-santa FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 next dev"
   },
   "dependencies": {
-    "firebase": "^13.4.0",
     "firebase-admin": "^14.5.1",
     "next": "16.5.0",
     "react": "19.3.1",

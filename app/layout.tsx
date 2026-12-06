@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Fredoka, Mountains_of_Christmas } from "next/font/google";
+import Snow from "@/components/Snow";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const display = Mountains_of_Christmas({ variable: "--font-display", subsets: ["latin"], weight: ["400", "700"] });
+const body = Fredoka({ variable: "--font-body", subsets: ["latin"] });
+const meme = Anton({ variable: "--font-meme", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: "Secret Santa Roulette",
-  description: "Blind Secret Santa draws for roommates, no login needed",
+  title: "Secret Santa Roulette 🎅",
+  description: "Spin the wheel to find out who you're Secret Santa for. No login, no pen and paper.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable} ${meme.variable}`}>
+      <body>
+        <div className="candy" />
+        <div className="lights" />
+        <Snow />
+        <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4">{children}</div>
+      </body>
     </html>
   );
 }
