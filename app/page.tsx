@@ -17,10 +17,17 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // Index of a row the user just added: that input mounts with autoFocus so they can type right away.
+  const [focusIdx, setFocusIdx] = useState<number | null>(null);
 
   const created = parseCreated(useStored(CREATED_KEY));
   // Wheel shows live names; empty rows show a placeholder so slices stay stable.
   const labels = useMemo(() => names.map((n) => n.trim() || "…"), [names]);
+
+  function addFriend() {
+    setFocusIdx(names.length);
+    setNames((ns) => [...ns, ""]);
+  }
 
   const setName = (i: number, v: string) => setNames((ns) => ns.map((n, j) => (j === i ? v : n)));
 
@@ -72,6 +79,7 @@ export default function Home() {
                 <input
                   className="input"
                   aria-label={`Name ${i + 1}`}
+                  autoFocus={i === focusIdx}
                   maxLength={24}
                   value={n}
                   placeholder="Friend's name"
@@ -90,7 +98,7 @@ export default function Home() {
           </ul>
 
           <div className="mt-3 flex items-center justify-between">
-            <button className="btn-ghost" disabled={names.length >= MAX} onClick={() => setNames((ns) => [...ns, ""])}>
+            <button className="btn-ghost" disabled={names.length >= MAX} onClick={addFriend}>
               + Add a friend
             </button>
             <span className="text-sm text-[#7a4a2a]">{names.length} names (min {MIN})</span>

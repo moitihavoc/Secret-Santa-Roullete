@@ -110,7 +110,10 @@ export default function SecretClient() {
 
   return (
     <main>
-      <header className="py-5 text-center">
+      <header className="relative px-14 py-5 text-center">
+        <Link href="/" className="home-btn absolute left-0 top-5" aria-label="Back to the start" title="Back to the start">
+          🏠
+        </Link>
         <h1 className="font-display text-4xl font-bold text-[#fff1d6] drop-shadow-[0_3px_0_#c1121f] sm:text-6xl">
           🎄 {status.title || "Secret Santa"}
         </h1>

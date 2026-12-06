@@ -101,6 +101,13 @@ body {
   color: var(--ink); font-weight: 700; padding: 0.35rem 0.9rem;
 }
 .btn-ghost:hover { background: #f6e3b3; }
+.home-btn {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--snow); border: 3px solid var(--gold); font-size: 1.5rem;
+  box-shadow: 0 4px 0 #7a0a13; transition: transform 0.12s;
+}
+.home-btn:hover { transform: translateY(-2px) rotate(-8deg); }
+.home-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a0a13; }
 
 /* --- the wheel ------------------------------------------------------------ */
 .wheel-wrap { position: relative; width: var(--wheel); height: var(--wheel); margin-inline: auto; }
